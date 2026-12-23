@@ -1,6 +1,6 @@
 # Settings shared by every card in the deck.
 
-name: Agent Cards
+name: Bestiarium Artificis
 max_autonomy: 5
 slots: 5            # skills one agent can carry
 

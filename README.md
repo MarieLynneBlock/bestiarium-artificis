@@ -1,7 +1,8 @@
-# Agent Cards
+# ![Bestiarium Artificis. Mostly tame.](.github/assets/banner.png)
 
-Collectible cards for AI agents and the skills they carry. One YAML file is one
-card. A Python script checks the cards and builds HTML, PNGs and print sheets.
+A bestiary of AI agents: collectible cards for the agents and the skills they
+carry. One YAML file is one card. A Python script checks the cards and builds
+HTML, PNGs and print sheets.
 
 ## Start
 

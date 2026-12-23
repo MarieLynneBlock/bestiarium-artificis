@@ -1,4 +1,4 @@
-# Agent Cards
+# Bestiarium Artificis
 
 This is a small Python/Jinja static-site generator for collectible agent and skill cards.
 
