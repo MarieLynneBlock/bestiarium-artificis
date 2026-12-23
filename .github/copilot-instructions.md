@@ -1,0 +1,34 @@
+# Agent Cards
+
+This is a small Python/Jinja static-site generator for collectible agent and skill cards.
+
+## Build and export
+
+- Python 3.10+ is required.
+- Install dependencies: `pip install -r requirements.txt`
+- Build and validate the deck: `python build.py`
+- Create card scaffolds: `python build.py new agent "Name"` or `python build.py new skill "Name"`
+- Export PNG/PDF: `python build.py export --size workshop` or `python build.py export --size pocket`
+- Playwright export setup: `pip install playwright && playwright install chromium`
+
+There is no separate test or lint suite. `python build.py` validates every card and is the relevant check. It rebuilds `dist/` from scratch.
+
+## Architecture
+
+- `build.py` loads `deck.yaml`, validates YAML cards, and renders Jinja templates into `dist/`.
+- `cards/agents/*.yaml` and `cards/skills/*.yaml` contain card data.
+- `deck.yaml` defines shared classes, elements, slots, supervision rules, and print sizes.
+- `templates/_card.html` is the shared card layout; `gallery.html`, `single.html`, and `print.html` provide the output pages.
+- `static/cards.css` controls both screen and print rendering.
+- `images/` supplies card art; missing images use a placeholder in the build.
+
+## Card conventions
+
+- Add content only to `cards/` and matching `images/`; do not edit generated `dist/` or `export/`.
+- Agent YAML must use `type: agent`; skill YAML must use `type: skill`.
+- Agent classes and skill elements must match entries in `deck.yaml`.
+- Agent moves use element names from `deck.yaml` as `cost` values.
+- Skill `step` must be a mapping containing exactly one verb/object pair.
+- Preserve `image_alt` for images and use `image_zoom`/`image_position` to crop unwanted signatures.
+- Quote YAML text that contains a colon followed by a space.
+- Keep card text within the layout limits reported by the build; warnings should be addressed before export.

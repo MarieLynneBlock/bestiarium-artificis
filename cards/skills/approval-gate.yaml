@@ -1,0 +1,15 @@
+type: skill
+name: Approval Gate
+element: human
+number: 4
+copies: 2
+
+image: approval-gate.jpg
+image_alt: A closed ornate gate with a bell beside it, a copper beetle waiting at the threshold
+
+summary: Pauses the agent until a named person says yes.
+load_when: a step cannot be undone
+step:
+  show: the plan and the diff
+always: wait, silence is not a yes
+watch_out: Too many gates turn into rubber stamps.

@@ -1,0 +1,31 @@
+type: agent
+name: Weavertest
+role: test writer agent
+class: builder
+number: 2
+copies: 1
+
+autonomy: 3
+trigger: review_comment
+tools: [read, write /tests, run]
+
+image: weavertest.jpg
+image_alt: A blue weaver bird in a brass thimble hat, knotting a glowing net as a copper beetle flies past
+
+moves:
+  - name: Edge Weave
+    cost: [context, action]
+    text: Turns a flagged bug into a failing test before anyone touches the fix.
+    power: 70
+  - name: Net Check
+    cost: [action, action, check]
+    text: Breaks the code on purpose in a sandbox to see whether the tests notice.
+    power: 80
+  - name: Drop Thread
+    cost: [human]
+    text: Intended behaviour unclear? Asks a human instead of locking in what the code does now.
+    power: shield
+
+strong: Pure functions and clear acceptance criteria
+weak: Legacy code where the bug became the spec
+guardrail: can write tests, can never edit production code.

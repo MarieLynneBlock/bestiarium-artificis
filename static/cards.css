@@ -1,0 +1,136 @@
+/* Cards are drawn at a fixed design size (agent 800 x 1120, skill 560 x 784)
+   and scaled as a whole by .frame. If you change a size here, change DESIGN
+   in build.py too. Each card sets its own --accent. */
+
+:root {
+  --ground: #2E3440;
+  --panel: #3B4252;
+  --muted: #4C566A;
+  --soft: #D8DEE9;
+  --paper: #ECEFF4;
+  --label: #46627F;
+  --sky: #88C0D0;
+  --sun: #EBCB8B;
+  --plus: #A3BE8C;
+  --minus: #E39AA2;
+  --sans: "Segoe UI", system-ui, -apple-system, sans-serif;
+  --mono: "Courier New", Courier, monospace;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: #242933; color: var(--paper); font-family: var(--sans); }
+
+/* ---- card shell ---- */
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  overflow: hidden;
+  background: var(--ground);
+  color: var(--paper);
+  font-family: var(--sans);
+  text-align: left;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+.card.agent { width: 800px; height: 1120px; padding: 34px; border: 12px solid var(--accent); border-radius: 40px; }
+.card.skill { width: 560px; height: 784px; padding: 26px; border: 10px solid var(--accent); border-radius: 32px; }
+
+.card h2 { margin: 2px 0 0; font-weight: 800; }
+.agent h2 { font-size: 62px; line-height: 1; letter-spacing: -1px; }
+.skill h2 { font-size: 44px; line-height: 1.05; letter-spacing: -0.5px; }
+
+.mono { font-family: var(--mono); font-weight: 700; }
+.kicker { color: var(--accent); }
+.agent .kicker { font-size: 20px; }
+.skill .kicker { font-size: 18px; }
+
+.head { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; }
+.skill .head { align-items: center; gap: 16px; }
+
+/* ---- picture: takes whatever height the text leaves over ---- */
+
+.art { flex: 1 1 0; min-height: 0; overflow: hidden; border-radius: 18px; background: var(--panel); }
+.skill .art { border-radius: 16px; }
+.art img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.art .empty { height: 100%; display: flex; align-items: center; justify-content: center; font-size: 22px; color: var(--soft); }
+
+/* ---- element icons ---- */
+
+.pip { flex: none; display: block; width: 28px; height: 28px; border-radius: 50%; background: var(--pip); color: var(--ground); }
+.pip svg { display: block; width: 100%; height: 100%; }
+.pip.large { width: 64px; height: 64px; }
+
+/* ---- agent ---- */
+
+.autonomy { text-align: right; font-family: var(--mono); }
+.autonomy span { display: block; font-size: 18px; color: var(--soft); }
+.autonomy b { display: block; font-size: 40px; line-height: 1.1; color: var(--sun); }
+.autonomy small { font-size: 22px; }
+
+.config { display: flex; justify-content: space-between; gap: 12px; font-size: 18px; color: var(--sky); }
+
+.sheet { background: var(--paper); color: var(--ground); border-radius: 18px; padding: 18px 24px; display: flex; flex-direction: column; gap: 14px; }
+.sheet > .mono { font-size: 18px; color: var(--label); }
+
+.move { display: grid; grid-template-columns: minmax(0, 1fr) 110px; column-gap: 20px; align-items: center; }
+.move + .move { border-top: 2px solid var(--soft); padding-top: 12px; }
+.move .title { display: flex; align-items: center; gap: 12px; }
+.move h3 { margin: 0; font-size: 26px; font-weight: 800; line-height: 1.2; }
+.move .cost { display: flex; gap: 5px; }
+.move p { margin: 0; font-size: 19px; line-height: 1.35; }
+.move .power { text-align: right; font-size: 38px; }
+.move .power.word { font-size: 24px; }
+
+.match { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; font-size: 19px; line-height: 1.35; }
+.match .mono { font-size: 18px; }
+.plus { color: var(--plus); }
+.minus { color: var(--minus); }
+
+.guardrail { background: var(--accent); color: var(--ground); border-radius: 14px; padding: 13px 24px; font-size: 22px; font-weight: 700; }
+
+/* ---- skill ---- */
+
+.summary { font-size: 21px; line-height: 1.35; min-height: 57px; }
+.skill .sheet { border-radius: 16px; padding: 16px 20px; gap: 8px; font-family: var(--mono); font-size: 17px; line-height: 1.3; }
+.skill .sheet > .mono { font-size: 17px; }
+.row { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 8px; }
+.row b { color: var(--label); }
+.watch { font-size: 19px; line-height: 1.35; }
+.watch .mono { font-size: 17px; }
+
+/* ---- footer ---- */
+
+.foot { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 16px; color: var(--soft); }
+
+/* ---- scaling: a frame of the final size around a full-size card ---- */
+
+.frame { display: block; overflow: hidden; width: var(--w); height: var(--h); }
+.frame .card { transform: scale(var(--scale)); transform-origin: 0 0; }
+
+/* ---- gallery page ---- */
+
+.gallery { max-width: 1240px; margin: 0 auto; padding: 40px 24px 64px; }
+.gallery h1 { margin: 0; font-size: 36px; }
+.gallery h2.group { margin: 40px 0 16px; font: 700 18px var(--mono); color: var(--plus); }
+.gallery .links a { color: var(--sky); }
+.tiles { display: flex; flex-wrap: wrap; gap: 24px; }
+.tiles a { color: inherit; text-decoration: none; border-radius: 20px; }
+.tiles a:focus-visible { outline: 3px solid var(--sky); outline-offset: 4px; }
+
+/* ---- single card page: transparent, for clean screenshots ---- */
+
+body.single { background: transparent; padding: 20px; }
+
+/* ---- print page ---- */
+
+@page { margin: 0; }
+@page portrait { size: A4 portrait; margin: 0; }
+@page landscape { size: A4 landscape; margin: 0; }
+body.print { background: #fff; }
+.page { display: grid; align-content: center; justify-content: center; gap: 4mm; break-after: page; overflow: hidden; }
+.page:last-child { break-after: auto; }
+.page.portrait { page: portrait; width: 210mm; height: 297mm; }
+.page.landscape { page: landscape; width: 297mm; height: 210mm; }
+@media screen { .page { margin: 16px auto; outline: 1px solid #ccc; } }

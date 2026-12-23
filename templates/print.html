@@ -1,0 +1,18 @@
+{% from "_card.html" import card with context %}
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>{{ deck.name }}, print sheets</title>
+<link rel="stylesheet" href="cards.css">
+</head>
+<body class="print">
+{% for s in sheets %}
+<section class="page {{ s.page }}" style="grid-template-columns: repeat({{ s.cols }}, {{ s.w }}mm)">
+  {% for c in s.cards %}
+  <div class="frame" style="--scale: {{ s.scale }}; --w: {{ s.w }}mm; --h: {{ s.h }}mm">{{ card(c, root) }}</div>
+  {% endfor %}
+</section>
+{% endfor %}
+</body>
+</html>

@@ -1,0 +1,15 @@
+type: skill
+name: __NAME__
+element: context                # from deck.yaml: context, action, check or human
+number: __NUMBER__
+copies: 1                       # how many to print
+
+image: __SLUG__.jpg             # in images/, aspect ratio 13:8
+image_alt: ""                   # describe the picture
+
+summary: What this skill gives an agent, in one sentence.
+load_when: the situation that needs it
+step:
+  read: the one thing it does   # change the verb: read, run, scan, show ...
+always: the rule it never breaks
+watch_out: How this skill goes wrong.

@@ -1,0 +1,31 @@
+type: agent
+name: Triager
+role: incident triage agent
+class: operator
+number: 3
+copies: 1
+
+autonomy: 2
+trigger: alert_fired
+tools: [read, query, post, page]
+
+image: triager.png
+image_alt: A tiger studies a chart with a magnifying glass and a copper beetle
+
+moves:
+  - name: Trace the Alert
+    cost: [context, check, action]
+    text: Queries logs, metrics and deployments; ranks causes in the incident ticket.
+    power: 60
+  - name: Follow the Trail
+    cost: [context, check, action]
+    text: Reads runbooks, checks new alerts in open incidents and posts to the channel.
+    power: 50
+  - name: Call the Keeper
+    cost: [human]
+    text: Unsure of the cause? Pages on-call rather than guessing.
+    power: shield
+
+strong: Alerts backed by clear logs and metrics
+weak: Slow leaks or upstream faults blamed on a deployment
+guardrail: can rank and page, can never restart, roll back or close.

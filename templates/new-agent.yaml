@@ -1,0 +1,31 @@
+type: agent
+name: __NAME__
+role: what kind of agent        # shown above the name, such as: code review agent
+class: builder                  # from deck.yaml, sets the border colour
+number: __NUMBER__
+copies: 1                       # how many to print
+
+autonomy: 2                     # 0 to 5
+trigger: pull_request
+tools: [read, comment]
+
+image: __SLUG__.jpg             # in images/, aspect ratio 12:5
+image_alt: ""                   # describe the picture
+
+moves:                          # three fit; cost uses the elements in deck.yaml
+  - name: First Move
+    cost: [context, action]
+    text: What it does, in one or two short lines.
+    power: 50
+  - name: Second Move
+    cost: [check]
+    text: How it verifies its own work.
+    power: 50
+  - name: Safe Move
+    cost: [human]
+    text: What it does when it is not sure.
+    power: shield               # a number or one short word
+
+strong: Where it does well
+weak: Where it fails, honestly
+guardrail: can do this, can never do that.

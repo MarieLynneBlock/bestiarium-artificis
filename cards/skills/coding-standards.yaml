@@ -1,0 +1,15 @@
+type: skill
+name: Coding Standards
+element: context
+number: 1
+copies: 3
+
+image: coding-standards.jpg
+image_alt: An open rulebook glowing on a workbench, a copper beetle on the page
+
+summary: Knows your team's conventions and the reasons behind them.
+load_when: reviewing or writing code
+step:
+  read: docs/standards.md
+always: cite the rule, not an opinion
+watch_out: Goes stale quietly. Give it an owner.

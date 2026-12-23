@@ -1,0 +1,17 @@
+type: skill
+name: Run Tests
+element: action
+number: 2
+copies: 3
+
+image: run-tests.jpg
+image_alt: A brass clockwork testing machine with glowing gears, a copper beetle on a lamp
+image_zoom: 1.07          # crops the fake signature in the corner
+image_position: 0% 0%
+
+summary: Runs the test suite and reads what comes back.
+load_when: code or tests have changed
+step:
+  run: unit tests, sandbox only
+always: report failures with output
+watch_out: Green proves little if the tests are weak.

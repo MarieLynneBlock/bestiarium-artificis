@@ -1,0 +1,31 @@
+type: agent
+name: Pangolint
+role: code review agent
+class: reviewer
+number: 1
+copies: 1
+
+autonomy: 2
+trigger: pull_request
+tools: [read, grep, comment, check]
+
+image: pangolint.jpg
+image_alt: A blue-scaled pangolin with a brass monocle, studying a glowing copper beetle
+
+moves:
+  - name: Diff Sniff
+    cost: [context, context, action]
+    text: Reads the change and its callers, then flags logic errors with a line reference.
+    power: 60
+  - name: Secret Sweep
+    cost: [context, check, action]
+    text: Finds hardcoded keys and injection risks. Blocks the check until they are gone.
+    power: 90
+  - name: Curl Up
+    cost: [human]
+    text: Low confidence? Stops commenting and asks a human instead of guessing.
+    power: shield
+
+strong: Small, focused PRs with a clear description
+weak: Giant PRs and business rules nobody wrote down
+guardrail: can comment and block, can never merge.

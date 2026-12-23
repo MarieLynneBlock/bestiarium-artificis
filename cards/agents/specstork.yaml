@@ -1,0 +1,31 @@
+type: agent
+name: Specstork
+role: story refinement agent
+class: researcher
+number: 4
+copies: 1
+
+autonomy: 2
+trigger: story_drafted
+tools: [read, search, draft]
+
+image: specstork.png
+image_alt: A cream and slate-blue stork in brass spectacles, carrying a cloth bundle from its beak, a copper beetle riding on the bundle
+
+moves:
+  - name: Gap Peck
+    cost: [context, context]
+    text: Reads the story and past tickets, then lists the questions nobody has answered.
+    power: 70
+  - name: Rule Ferry
+    cost: [context, action]
+    text: Turns agreed answers into testable acceptance criteria, each linked to its source.
+    power: 80
+  - name: One-Leg Wait
+    cost: [human]
+    text: Two people disagree on a rule? Shows both versions and waits for the product owner.
+    power: shield
+
+strong: Vague stories with a product owner who answers
+weak: Fills silence with tidy criteria nobody agreed to
+guardrail: can draft criteria, can never mark a story ready.

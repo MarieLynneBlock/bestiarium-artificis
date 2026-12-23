@@ -1,0 +1,13 @@
+{% from "_card.html" import card as draw with context %}
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ card.name }}</title>
+<link rel="stylesheet" href="{{ root }}cards.css">
+</head>
+<body class="single">
+{{ draw(card, root) }}
+</body>
+</html>

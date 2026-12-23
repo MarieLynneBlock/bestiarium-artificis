@@ -1,0 +1,30 @@
+# Settings shared by every card in the deck.
+
+name: Agent Cards
+max_autonomy: 5
+slots: 5            # skills one agent can carry
+
+# Border colour of agent cards. Add a class by adding a line.
+classes:
+  reviewer: "#A3BE8C"
+  builder: "#EBCB8B"
+  operator: "#D08770"
+  researcher: "#88C0D0"
+
+# The kinds of skill. To add one: add an entry here, and draw its icon as
+# static/icons/<icon>.svg on a 24 x 24 grid.
+elements:
+  context: {color: "#88C0D0", icon: book}
+  action: {color: "#D08770", icon: play}
+  check: {color: "#A3BE8C", icon: tick}
+  human: {color: "#B48EAD", icon: person}
+
+# Warn when an agent can act but nothing checks it. Remove to switch off.
+supervision:
+  element: action
+  needs_one_of: [check, human]
+
+# Width of an agent card in mm. Skill cards are always 70% of that.
+print_sizes:
+  workshop: 130     # readable across a table: 2 agents or 4 skills per A4
+  pocket: 90        # skills come out at 63 x 88 mm and fit standard sleeves

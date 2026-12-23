@@ -1,0 +1,75 @@
+{# Every card is drawn here. gallery, single and print pages all call card(). #}
+
+{% macro pip(element, extra="", label=True) %}
+<span class="pip {{ extra }}" style="--pip: {{ deck.elements[element].color }}"{% if label %} role="img" aria-label="{{ element }}"{% else %} aria-hidden="true"{% endif %}>{{ deck.elements[element].svg }}</span>
+{% endmacro %}
+
+{% macro art(c, root) %}
+<div class="art">
+{% if c.image %}
+  <img src="{{ root }}images/{{ c.image }}" alt="{{ c.image_alt }}" style="object-position: {{ c.image_position }}; transform: scale({{ c.image_zoom }}); transform-origin: {{ c.image_position }}">
+{% else %}
+  <div class="empty mono">// picture to come</div>
+{% endif %}
+</div>
+{% endmacro %}
+
+{% macro number(c) %}{% if c.number is not none %} {{ "%03d" | format(c.number) }}{% endif %}{% endmacro %}
+
+{% macro card(c, root) %}
+{% if c.type == "agent" %}{{ agent(c, root) }}{% else %}{{ skill(c, root) }}{% endif %}
+{% endmacro %}
+
+{% macro agent(c, root) %}
+<article class="card agent" style="--accent: {{ c.accent }}">
+  <div class="head">
+    <div>
+      <div class="kicker mono">// {{ c.role }}</div>
+      <h2>{{ c.name }}</h2>
+    </div>
+    <div class="autonomy"><span>autonomy</span><b>L{{ c.autonomy }}<small>/{{ deck.max_autonomy }}</small></b></div>
+  </div>
+  {{ art(c, root) }}
+  <div class="config mono"><span>trigger: {{ c.trigger }}</span><span>tools: {{ c.tools | join(", ") }}</span></div>
+  <div class="sheet">
+    <div class="mono">// moves</div>
+    {% for m in c.moves %}
+    <div class="move">
+      <div>
+        <div class="title"><h3>{{ m.name }}</h3><div class="cost">{% for e in m.cost %}{{ pip(e) }}{% endfor %}</div></div>
+        <p>{{ m.text }}</p>
+      </div>
+      <div class="power mono{% if m.power is string %} word{% endif %}">{{ m.power }}</div>
+    </div>
+    {% endfor %}
+  </div>
+  <div class="match">
+    <div><div class="mono plus">+ strong against</div>{{ c.strong }}</div>
+    <div><div class="mono minus">- weak against</div>{{ c.weak }}</div>
+  </div>
+  <div class="guardrail">Guardrail: {{ c.guardrail }}</div>
+  <div class="foot"><span>agent{{ number(c) }} / {{ c.class }} class</span></div>
+</article>
+{% endmacro %}
+
+{% macro skill(c, root) %}
+<article class="card skill" style="--accent: {{ c.accent }}">
+  <div class="head">
+    <div>
+      <div class="kicker mono">// {{ c.element }} skill</div>
+      <h2>{{ c.name }}</h2>
+    </div>
+    {{ pip(c.element, "large", False) }}
+  </div>
+  {{ art(c, root) }}
+  <div class="summary">{{ c.summary }}</div>
+  <div class="sheet">
+    <div class="mono">// SKILL.md</div>
+    <div class="row"><b>load when:</b><span>{{ c.load_when }}</span></div>
+    <div class="row"><b>{{ c.step_verb }}:</b><span>{{ c.step_text }}</span></div>
+    <div class="row"><b>always:</b><span>{{ c.always }}</span></div>
+  </div>
+  <div class="watch"><div class="mono minus">- watch out</div>{{ c.watch_out }}</div>
+  <div class="foot"><span>skill{{ number(c) }}</span><span>uses 1 of {{ deck.slots }} slots</span></div>
+</article>
+{% endmacro %}
