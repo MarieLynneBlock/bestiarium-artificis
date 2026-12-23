@@ -6,11 +6,11 @@ HTML, PNGs and print sheets.
 
 ## Start
 
-Needs Python 3.10 or newer.
+Needs [uv](https://docs.astral.sh/uv/). It installs Python 3.10 or newer and
+the dependencies on the first run.
 
 ```bash
-pip install -r requirements.txt
-python build.py
+uv run build.py
 ```
 
 Open `dist/index.html` to see the deck.
@@ -18,13 +18,13 @@ Open `dist/index.html` to see the deck.
 ## Add a card
 
 ```bash
-python build.py new agent "Incident Owl"
-python build.py new skill "Domain Glossary"
+uv run build.py new agent "Incident Owl"
+uv run build.py new skill "Domain Glossary"
 ```
 
 1. Fill in the new file in `cards/`.
 2. Save its picture in `images/` under the name the file gives.
-3. Run `python build.py`.
+3. Run `uv run build.py`.
 
 No picture yet? The card builds with a placeholder.
 
@@ -36,13 +36,12 @@ If a text contains a colon followed by a space, put the whole text in quotes:
 This needs a browser engine, installed once:
 
 ```bash
-pip install playwright
-playwright install chromium
+uv run --group export playwright install chromium
 ```
 
 ```bash
-python build.py export                 # workshop size, readable across a table
-python build.py export --size pocket   # skills are 63 x 88 mm, standard sleeves
+uv run --group export build.py export                 # workshop size, readable across a table
+uv run --group export build.py export --size pocket   # skills are 63 x 88 mm, standard sleeves
 ```
 
 Files land in `export/`. Print at 100%, not "fit to page". Without Playwright,

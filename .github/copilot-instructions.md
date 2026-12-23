@@ -4,14 +4,15 @@ This is a small Python/Jinja static-site generator for collectible agent and ski
 
 ## Build and export
 
-- Python 3.10+ is required.
-- Install dependencies: `pip install -r requirements.txt`
-- Build and validate the deck: `python build.py`
-- Create card scaffolds: `python build.py new agent "Name"` or `python build.py new skill "Name"`
-- Export PNG/PDF: `python build.py export --size workshop` or `python build.py export --size pocket`
-- Playwright export setup: `pip install playwright && playwright install chromium`
+- Python 3.10+ is required. Dependencies are managed with uv in `pyproject.toml` and `uv.lock`; there is no `requirements.txt`.
+- Install dependencies: `uv sync` (optional, `uv run` does it on demand)
+- Build and validate the deck: `uv run build.py`
+- Create card scaffolds: `uv run build.py new agent "Name"` or `uv run build.py new skill "Name"`
+- Export PNG/PDF: `uv run --group export build.py export --size workshop` or `uv run --group export build.py export --size pocket`
+- Playwright export setup: `uv run --group export playwright install chromium`
+- Add a dependency with `uv add <package>`, and commit `uv.lock` with it.
 
-There is no separate test or lint suite. `python build.py` validates every card and is the relevant check. It rebuilds `dist/` from scratch.
+There is no separate test or lint suite. `uv run build.py` validates every card and is the relevant check. It rebuilds `dist/` from scratch.
 
 ## Architecture
 
