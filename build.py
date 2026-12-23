@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Build a deck of agent and skill cards from YAML files.
 
-    python build.py                      check every card and build dist/
-    python build.py new agent "Name"     create a new agent card to fill in
-    python build.py new skill "Name"     create a new skill card to fill in
-    python build.py export               build, then write PNGs and a print PDF
+    uv run build.py                      check every card and build dist/
+    uv run build.py new agent "Name"     create a new agent card to fill in
+    uv run build.py new skill "Name"     create a new skill card to fill in
+    uv run --group export build.py export
+                                         build, then write PNGs and a print PDF
 
 One YAML file in cards/ is one card. Colours, elements, classes and print
 sizes live in deck.yaml. Layout lives in templates/ and static/cards.css.
@@ -309,7 +310,8 @@ def export(cards: list[dict], size: str) -> None:
         from playwright.sync_api import Error, sync_playwright
     except ImportError:
         sys.exit("Export needs a browser engine:\n"
-                 "  pip install playwright\n  playwright install chromium")
+                 "  uv run --group export playwright install chromium\n"
+                 "  uv run --group export build.py export")
 
     (EXPORT / "png").mkdir(parents=True, exist_ok=True)
     too_full = []
@@ -317,7 +319,7 @@ def export(cards: list[dict], size: str) -> None:
         try:
             browser = p.chromium.launch()
         except Error as exc:
-            sys.exit(f"Could not start the browser. Try: playwright install chromium\n{exc}")
+            sys.exit(f"Could not start the browser. Try: uv run --group export playwright install chromium\n{exc}")
         page = browser.new_page(device_scale_factor=2, viewport={"width": 900, "height": 1200})
         for card in cards:
             page.goto((DIST / "cards" / f"{card['slug']}.html").as_uri())
@@ -362,7 +364,7 @@ def new_card(kind: str, name: str) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(text, encoding="utf-8")
     print(f"Created {path.relative_to(ROOT)}\n"
-          f"Edit it, save a picture as images/{slug}.jpg, then run: python build.py")
+          f"Edit it, save a picture as images/{slug}.jpg, then run: uv run build.py")
 
 
 def main() -> None:
