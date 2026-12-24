@@ -1,10 +1,10 @@
 type: skill
-name: Secret Scan
+name: Leaklens
 element: check
 number: 3
 copies: 2
 
-image: secret-scan.jpg
+image: leaklens.jpg
 image_alt: A brass magnifying glass revealing a golden key, a copper beetle on the handle
 
 summary: Looks for keys, tokens and passwords that slipped in.

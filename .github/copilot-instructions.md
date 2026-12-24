@@ -27,6 +27,7 @@ There is no separate test or lint suite. `uv run build.py` validates every card 
 
 - Add content only to `cards/` and matching `images/`; do not edit generated `dist/` or `export/`.
 - Agent YAML must use `type: agent`; skill YAML must use `type: skill`.
+- Give every new card a coined, one-word name, as the existing agents have: Pangolint, Specstork, Triager, Weavertest. Blend the animal and the job for an agent, and the pictured object and the job for a skill, such as Proofscale for the MLflow skill. Never use a plain label or the bare name of the tool it wraps; name the real tool in the card text instead. Use the `card-authoring` skill for the details.
 - Agent classes and skill elements must match entries in `deck.yaml`.
 - Agent moves use element names from `deck.yaml` as `cost` values.
 - Skill `step` must be a mapping containing exactly one verb/object pair.

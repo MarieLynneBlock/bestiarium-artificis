@@ -1,0 +1,15 @@
+type: skill
+name: Passnote
+element: context
+number: 5
+copies: 2
+
+image: passnote.jpg
+image_alt: A brass message capsule with a rolled note half out of it, lying on a handwritten page, a copper beetle on top
+
+summary: Passes work to another agent, with what it needs to carry on.
+load_when: the work needs another agent
+step:
+  write: done, left to do, and why
+always: say what was not checked
+watch_out: The next agent trusts the note, errors and all.
