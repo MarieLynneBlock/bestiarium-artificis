@@ -19,7 +19,7 @@ Open `dist/index.html` to see the deck.
 
 ```bash
 uv run build.py new agent "Incident Owl"
-uv run build.py new skill "Domain Glossary"
+uv run build.py new skill "Glossglobe"
 ```
 
 1. Fill in the new file in `cards/`.
@@ -44,7 +44,8 @@ uv run --group export build.py export                 # workshop size, readable 
 uv run --group export build.py export --size pocket   # skills are 63 x 88 mm, standard sleeves
 ```
 
-Files land in `export/`. Print at 100%, not "fit to page". Without Playwright,
+Files land in `export/`: the PDF, and one PNG per card in `export/png/agents/`
+and `export/png/skills/`. That PNG folder is rebuilt on every export. Print at 100%, not "fit to page". Without Playwright,
 open `dist/print.html` in Chrome or Edge and print it with background graphics on.
 
 `copies` in a card's file sets how many are printed. Use 0 to leave it out.
@@ -95,4 +96,4 @@ Skill, an object and never a creature:
 ```
 
 If a picture has a fake signature in a corner, crop it with `image_zoom` and
-`image_position`. `cards/skills/run-tests.yaml` shows how.
+`image_position`. `cards/skills/testwork.yaml` shows how.

@@ -313,7 +313,10 @@ def export(cards: list[dict], size: str) -> None:
                  "  uv run --group export playwright install chromium\n"
                  "  uv run --group export build.py export")
 
-    (EXPORT / "png").mkdir(parents=True, exist_ok=True)
+    # One folder per kind of card, rebuilt each time so renamed cards leave nothing behind.
+    shutil.rmtree(EXPORT / "png", ignore_errors=True)
+    for kind in DESIGN:
+        (EXPORT / "png" / f"{kind}s").mkdir(parents=True)
     too_full = []
     with sync_playwright() as p:
         try:
@@ -331,7 +334,7 @@ def export(cards: list[dict], size: str) -> None:
                 " || c.querySelector('.art').clientHeight < c.clientHeight * 0.2")
             if full:
                 too_full.append(card["slug"])
-            element.screenshot(path=EXPORT / "png" / f"{card['slug']}.png", omit_background=True)
+            element.screenshot(path=EXPORT / "png" / f"{card['type']}s" / f"{card['slug']}.png", omit_background=True)
         page.goto((DIST / "print.html").as_uri())
         page.wait_for_load_state("networkidle")
         pdf = EXPORT / f"deck-{size}.pdf"
