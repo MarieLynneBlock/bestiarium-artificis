@@ -1,0 +1,31 @@
+type: agent
+name: Runsheepdog
+role: facilitator guide agent
+class: operator
+number: 5
+copies: 1
+
+autonomy: 2
+trigger: user_or_handoff
+tools: [read, search, edit]
+
+image: runsheepdog.jpg
+image_alt: A black and white sheepdog lying down with a paper run sheet in its mouth, a brass stopwatch beside it with a copper beetle on top
+
+moves:
+  - name: Herd the Clock
+    cost: [context, action]
+    text: Builds a timed run sheet. Each segment gets a purpose, an activity and evidence to inspect.
+    power: 70
+  - name: Head Count
+    cost: [check]
+    text: Traces every outcome to an activity in the run sheet and reconciles the timing totals.
+    power: 60
+  - name: Sit and Flag
+    cost: [human]
+    text: Design decision missing? Lists the minimum decisions needed and fills none of them in.
+    power: shield
+
+strong: An approved design with clear outcomes and a fixed duration
+weak: Polished prose can hide a gap the design never closed
+guardrail: can write the guide, can never redesign the course.

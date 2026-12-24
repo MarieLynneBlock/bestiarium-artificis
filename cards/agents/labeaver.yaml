@@ -1,0 +1,31 @@
+type: agent
+name: Labeaver
+role: lab building agent
+class: builder
+number: 9
+copies: 1
+
+autonomy: 3
+trigger: user_or_handoff
+tools: [read, search, edit, execute, web]
+
+image: labeaver.jpg
+image_alt: A beaver in overalls fitting a beam into a small wooden workbench, a brass spirit level in front of it, a copper beetle on the beam
+
+moves:
+  - name: Core Path First
+    cost: [context, action]
+    text: Builds the smallest runnable lab that shows the intended failure, without leaking the solution.
+    power: 70
+  - name: Dam Test
+    cost: [action, check]
+    text: Runs the setup, the starting failure, each success criterion and the reset from a clean start.
+    power: 80
+  - name: Tail Slap
+    cost: [human]
+    text: Spec contradicts itself? Stops, reports the design gap and builds nothing around it.
+    power: shield
+
+strong: An approved exercise spec with clear acceptance checks
+weak: Labs that pass here and break on a learner's machine
+guardrail: can build and test, can never change the learning design.

@@ -1,10 +1,10 @@
 type: skill
-name: Coding Standards
+name: Ruletome
 element: context
 number: 1
 copies: 3
 
-image: coding-standards.jpg
+image: ruletome.jpg
 image_alt: An open rulebook glowing on a workbench, a copper beetle on the page
 
 summary: Knows your team's conventions and the reasons behind them.

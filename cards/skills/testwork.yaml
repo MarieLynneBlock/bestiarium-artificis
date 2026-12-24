@@ -1,10 +1,10 @@
 type: skill
-name: Run Tests
+name: Testwork
 element: action
 number: 2
 copies: 3
 
-image: run-tests.jpg
+image: testwork.jpg
 image_alt: A brass clockwork testing machine with glowing gears, a copper beetle on a lamp
 image_zoom: 1.07          # crops the fake signature in the corner
 image_position: 0% 0%

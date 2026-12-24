@@ -1,10 +1,10 @@
 type: skill
-name: Approval Gate
+name: Nodgate
 element: human
 number: 4
 copies: 2
 
-image: approval-gate.jpg
+image: nodgate.jpg
 image_alt: A closed ornate gate with a bell beside it, a copper beetle waiting at the threshold
 
 summary: Pauses the agent until a named person says yes.

@@ -1,0 +1,31 @@
+type: agent
+name: Socratortoise
+role: Socratic coaching agent
+class: researcher
+number: 6
+copies: 1
+
+autonomy: 1
+trigger: user_only
+tools: [read, search, execute, web]
+
+image: socratortoise.jpg
+image_alt: An old tortoise with a white beard, one foreleg raised, a bedroll and a brass lantern tied to its shell, a copper beetle on top
+
+moves:
+  - name: One Slow Question
+    cost: [context]
+    text: Asks one focused question per turn, and steps up to hints only when the evidence shows a need.
+    power: 80
+  - name: Shell Test
+    cost: [action, check]
+    text: Runs one safe command to test a hypothesis, and says first what it should tell apart.
+    power: 50
+  - name: Tuck In
+    cost: [human]
+    text: Evidence missing? Asks the learner for the smallest piece it needs and never assumes it.
+    power: shield
+
+strong: A learner who shares the goal, the error and what they tried
+weak: Questions that drag on when a straight answer was needed
+guardrail: can question, hint and explain, can never edit files.

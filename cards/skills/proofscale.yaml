@@ -1,0 +1,15 @@
+type: skill
+name: Proofscale
+element: context
+number: 6
+copies: 2
+
+image: proofscale.jpg
+image_alt: A brass balance standing on an open logbook, a sealed glass jar in each pan, a copper beetle on the beam
+
+summary: Makes ML and GenAI work in MLflow inspectable and reproducible, from run to release.
+load_when: MLflow runs, evals or releases
+step:
+  define: the evidence before the run
+always: missing evidence is not a pass
+watch_out: MLflow records the work. It does not prove it.
