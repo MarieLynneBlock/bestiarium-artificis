@@ -2,6 +2,8 @@
 
 This is a small Python/Jinja static-site generator for collectible agent and skill cards.
 
+This book has its own git repository and GitHub remote. Commit and push from this folder only, and never add it to the parent `bibliotheca` repository.
+
 ## Build and export
 
 - Python 3.10+ is required. Dependencies are managed with uv in `pyproject.toml` and `uv.lock`; there is no `requirements.txt`.
