@@ -16,6 +16,8 @@ This book has its own git repository and GitHub remote. Commit and push from thi
 
 There is no separate test or lint suite. `uv run build.py` validates every card and is the relevant check. It rebuilds `dist/` from scratch.
 
+- Check: `uv run build.py`
+
 ## Architecture
 
 - `build.py` loads `deck.yaml`, validates YAML cards, and renders Jinja templates into `dist/`.

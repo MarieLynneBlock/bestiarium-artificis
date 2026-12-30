@@ -1,4 +1,4 @@
-# The rule that no AI tool is listed as a contributor.
+# This book's own check, and the rule that no AI tool is listed as a contributor.
 # Both run on every pull request, and `main` only takes a pull request that passed.
 name: Checks
 
@@ -11,6 +11,15 @@ permissions:
   contents: read
 
 jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install uv
+        run: pipx install uv
+      - name: Build and validate the deck
+        run: uv run build.py
+
   attribution:
     runs-on: ubuntu-latest
     steps:
